@@ -2,7 +2,8 @@
 
     python3 scripts/build_assets.py
 
-Writes assets/welcome.svg (header card), assets/skills.svg, assets/projects-heading.svg,
+Writes assets/welcome.svg (header card), assets/welcome-hover.svg (interactive portrait),
+assets/skills.svg, assets/projects-heading.svg,
 assets/project-*.svg (one quest card per project) and the sample previews used by PREVIEW.html.
 Edit the constants below to change the header text, skills layout or featured projects.
 """
@@ -104,7 +105,7 @@ def slot_with(icon_name, x, y):
     return pk.slot(x, y) + pk.grid(pk.outlined(rows), dict(pal, o=pk.INK), x + 8, y + 8, 3)
 
 
-def welcome():
+def welcome(use_embedded_portrait=True):
     W, H = 920, 280
     b = [pk.frame(W, H)]
     b.append('''<style>
@@ -131,7 +132,7 @@ def welcome():
     b.append(f'<rect x="{fx}" y="{fy}" width="{fw}" height="4" fill="#b8794a"/><rect x="{fx}" y="{fy}" width="4" height="{fh}" fill="#b8794a"/>')
     ix, iy, iw, ih = fx + 6, fy + 6, fw - 12, fh - 12
     clip = f'<clipPath id="pf"><rect x="{ix}" y="{iy}" width="{iw}" height="{ih}"/></clipPath>'
-    if PORTRAIT_IMAGE.exists():
+    if use_embedded_portrait and PORTRAIT_IMAGE.exists():
         data = base64.b64encode(PORTRAIT_IMAGE.read_bytes()).decode()
         if len(data) > 600_000:
             print("Warning: portrait.png is large; keep it under ~400 KB so the header loads quickly.")
@@ -248,7 +249,8 @@ def project_card(i, p):
 
 
 if __name__ == "__main__":
-    out = {"welcome.svg": welcome(), "skills.svg": skills(), "projects-heading.svg": projects_heading()}
+    out = {"welcome.svg": welcome(), "welcome-hover.svg": welcome(False),
+           "skills.svg": skills(), "projects-heading.svg": projects_heading()}
     # for i, p in enumerate(PROJECTS, 1):
     #     out[p["file"]] = project_card(i, p)
     for name, svg in out.items():

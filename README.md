@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://raw.githubusercontent.com/angelfrancel/angelfrancel/main/assets/welcome.svg" title="Open the header, then hover over the farmer for a heart emote"><img src="assets/welcome.svg" alt="Angel Francel, a computer science student at FEU Tech. Open the pixel portrait to see its heart emote." width="100%" /></a>
+  <a href="https://raw.githubusercontent.com/angelfrancel/angelfrancel/main/assets/welcome-hover.svg" title="Open the header, then hover over the farmer for a heart emote"><img src="assets/welcome.svg" alt="Angel Francel, a computer science student at FEU Tech. Open the pixel portrait to see its heart emote." width="100%" /></a>
 </div>
 
 <table>
@@ -56,4 +56,4 @@
 
 ### Say Hello
 
-You can reach me through [GitHub](https://github.com/angelfrancel) or [LinkedIn](https://www.linkedin.com/in/angel-francel-hermogenes-45267a424/).
+You can reach me through [GitHub](https://github.com/angelfrancel) or [LinkedIn](https://www.linkedin.com/in/angelfrancel/).
