@@ -30,27 +30,26 @@ PORTRAIT_KEEP_SCENE = True
 
 SKILL_PANELS = [
     ("BACKEND", [
-        "Java", 
-        "Spring Boot", 
-        "Spring MVC", 
-        "Spring Data JPA", 
-        "Hibernate", 
-        # "Spring AI"
+        "Java",
+        "Spring Boot",
+        "Spring AI",
+        "Spring Data JPA",
+        "Hibernate",
+        "REST APIs",
     ]),
-    ("DATA & APIS", [
-        # "SQL", 
-        "PostgreSQL", 
-        "REST APIs", 
-        # "Swagger UI", 
-        # "Postman"
+    ("DATA & DELIVERY", [
+        "PostgreSQL",
+        "SQL",
+        "Flyway",
+        "Docker",
+        "GitHub Actions",
     ]),
     ("TESTING & TOOLS", [
-        "JUnit 5", 
-        # "Mockito", 
-        "Git", 
-        "Maven", 
-        "IntelliJ IDEA", 
-        "VS Code"
+        "JUnit 5",
+        "Mockito",
+        "Spring MockMvc",
+        "Git",
+        "Maven",
     ]),
 ]
 
@@ -109,13 +108,16 @@ def welcome():
     W, H = 920, 280
     b = [pk.frame(W, H)]
     b.append('''<style>
-      .heart-reaction { animation: heart-pop 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; opacity: 0; }
+      .heart-reaction { opacity: 0; transform-box: fill-box; transform-origin: center bottom; }
+      .portrait:hover .heart-reaction { animation: heart-pop .65s steps(1, end) both; }
       @keyframes heart-pop {
-        0%, 68%, 100% { opacity: 0; transform: translateY(5px) scale(.75); }
-        74%, 84% { opacity: 1; transform: translateY(0) scale(1); }
-        95% { opacity: 0; transform: translateY(-12px) scale(1); }
+        0% { opacity: 0; transform: translateY(8px) scale(.5); }
+        35% { opacity: 1; transform: translateY(-3px) scale(1.15); }
+        60%, 100% { opacity: 1; transform: translateY(0) scale(1); }
       }
-      @media (prefers-reduced-motion: reduce) { .heart-reaction { animation: none; opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) {
+        .portrait:hover .heart-reaction { animation: none; opacity: 1; }
+      }
     </style>''')
     ys = [38, 114, 190]
     for icon, y in zip(("ring", "bracelet", "sneakers"), ys):
@@ -124,6 +126,7 @@ def welcome():
         b.append(slot_with(icon, 264, y))
     # portrait card with the standing Stardew-style farmer
     fx, fy, fw, fh = 98, 20, 154, 240
+    b.append('<g class="portrait"><title>Hover over the farmer for a heart emote</title>')
     b.append(f'<rect x="{fx}" y="{fy}" width="{fw}" height="{fh}" fill="{pk.SLOT_OUT}"/>')
     b.append(f'<rect x="{fx}" y="{fy}" width="{fw}" height="4" fill="#b8794a"/><rect x="{fx}" y="{fy}" width="4" height="{fh}" fill="#b8794a"/>')
     ix, iy, iw, ih = fx + 6, fy + 6, fw - 12, fh - 12
@@ -148,14 +151,20 @@ def welcome():
     b.append(clip)
     b.append(f'<g clip-path="url(#pf)">{scene}{figure}</g>')
     heart = [
-        ".rr..rr.",
-        "rrrrrrrr",
-        "rppppppr",
-        ".rppppr.",
-        "..rppr..",
-        "...rr...",
+        "...ooooooo...",
+        "..owwwwwwwo..",
+        ".owwwwwwwwwo.",
+        ".owrrwwrrwwo.",
+        ".orrrrrrrrwo.",
+        ".owrrrrrrwwo.",
+        "..owrrrrwwo..",
+        "...owrrwwo...",
+        "....owwwo....",
+        ".....owo.....",
+        "......o......",
     ]
-    b.append(f'<g class="heart-reaction">{pk.grid(heart, {"r": "#a7374a", "p": "#f47b91"}, 213, 42, 4)}</g>')
+    b.append(f'<g class="heart-reaction">{pk.grid(heart, {"o": "#49312a", "w": "#fff3df", "r": "#eb617c"}, 196, 31, 4)}</g>')
+    b.append('</g>')
     # text block
     tx = 346
 

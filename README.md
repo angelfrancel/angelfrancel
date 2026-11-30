@@ -1,14 +1,12 @@
 <div align="center">
-  <img src="assets/welcome.svg" alt="Angel Francel, computer science student building TaponSusi." width="100%" />
+  <a href="https://raw.githubusercontent.com/angelfrancel/angelfrancel/main/assets/welcome.svg" title="Open the header, then hover over the farmer for a heart emote"><img src="assets/welcome.svg" alt="Angel Francel, a computer science student at FEU Tech. Open the pixel portrait to see its heart emote." width="100%" /></a>
 </div>
 
 <table>
   <tr>
     <td width="72%" valign="middle">
       <h2>Hi, I'm Angel</h2>
-      <p>I'm a computer science student interested in full stack development. I enjoy figuring out how APIs, data, and real user workflows fit together.</p>
-      <p><strong>Currently building:</strong> <a href="https://github.com/angelfrancel/taponsusi">TaponSusi</a>, a toolkit for livestream sellers that tracks buyer claims and limited stock, turns purchase requests into orders or waitlists, with a seller dashboard in progress.</p>
-      <p><strong>Finished projects:</strong> <a href="https://github.com/angelfrancel/contextguard">ContextGuard</a>, an MCP privacy and policy gateway; and <a href="https://github.com/angelfrancel/contractrescue">ContractRescue</a>, an IBM Bob-powered workflow for detecting and resolving conflicting API contracts.</p>
+      <p>I'm a computer science student at FEU Tech and a President's Scholar. I enjoy building Java backends where reliability matters: keeping livestream orders accurate under pressure, checking AI tool calls before they reach connected services, and testing the tricky paths. I like clear APIs, dependable data, and learning by shipping.</p>
     </td>
     <td width="28%" align="center" valign="middle">
       <img src="assets/angel-pixel.png" alt="Pixel art of Angel coding with an iced coffee" width="190" />
@@ -21,7 +19,7 @@
 </div>
 
 <div align="center">
-  <img src="assets/skills.svg" alt="Skills: Java, Spring Boot, Spring MVC, Spring Data JPA, Hibernate, PostgreSQL, REST APIs, JUnit 5, Git, Maven, IntelliJ IDEA and VS Code" width="100%" />
+  <img src="assets/skills.svg" alt="Skills in Java, Spring, PostgreSQL, APIs, testing, and delivery tools" width="100%" />
 </div>
 
 <details>
@@ -29,12 +27,10 @@
 
 | Area | Technologies |
 | :-- | :-- |
-| **Languages** | Java |
-| **Database** | PostgreSQL |
-| **Backend** | Spring Boot · Spring MVC · Spring Data JPA · Hibernate |
-| **APIs** | REST API design |
-| **Testing** | JUnit 5 |
-| **Tools & IDEs** | Git · Maven · IntelliJ IDEA · VS Code |
+| **Languages & data** | Java 21 · SQL · PostgreSQL |
+| **Backend & APIs** | Spring Boot · Spring AI · Spring Data JPA · Hibernate · RESTful APIs |
+| **Testing** | JUnit 5 · AssertJ · Mockito · Spring MockMvc |
+| **Delivery & tools** | Docker · Docker Compose · Flyway · Git · GitHub Actions · Maven |
 
 </details>
 

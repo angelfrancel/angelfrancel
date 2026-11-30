@@ -57,15 +57,31 @@ def ring(cx, cy, r):
     return ring_svg + "".join(leaves)
 
 
+def shifted_flame(shifts):
+    """Move the upper tongues between pixel frames while the base stays anchored."""
+    rows = []
+    for row, shift in zip(sp.FLAME, shifts):
+        if shift > 0:
+            rows.append(("." * shift + row)[:16])
+        elif shift < 0:
+            rows.append(row[-shift:] + "." * -shift)
+        else:
+            rows.append(row)
+    return rows
+
+
 def render(total, current, longest):
     b = [pk.frame(W, H)]
     b.append('''<style>
-      .streak-flame { animation: flame-flicker 1.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center bottom; }
-      @keyframes flame-flicker {
-        from { transform: translateY(1px) scale(.96, .98); }
-        to { transform: translateY(-2px) scale(1.04, 1.06); }
+      .flame-a { opacity: 1; animation: flame-a .96s steps(1, end) infinite; }
+      .flame-b { opacity: 0; animation: flame-b .96s steps(1, end) infinite; }
+      .flame-c { opacity: 0; animation: flame-c .96s steps(1, end) infinite; }
+      @keyframes flame-a { 0%, 32% { opacity: 1; } 33%, 100% { opacity: 0; } }
+      @keyframes flame-b { 0%, 32%, 66%, 100% { opacity: 0; } 33%, 65% { opacity: 1; } }
+      @keyframes flame-c { 0%, 65% { opacity: 0; } 66%, 100% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flame-a, .flame-b, .flame-c { animation: none; }
       }
-      @media (prefers-reduced-motion: reduce) { .streak-flame { animation: none; } }
     </style>''')
     # banner
     b.append(f'<rect x="300" y="26" width="320" height="56" fill="{pk.WOOD}" stroke="{pk.GOLD}" stroke-width="3"/>')
@@ -83,8 +99,16 @@ def render(total, current, longest):
         (sp.CROWN, sp.CROWN_PAL, longest, ["LONGEST", "STREAK"]),
     ]
     for cx, (icon, pal, value, label) in zip(COLS, cols):
-        sprite = pk.grid(icon, pal, cx - 32, 118, 4)
-        b.append(f'<g class="streak-flame">{sprite}</g>' if icon is sp.FLAME else sprite)
+        if icon is sp.FLAME:
+            frames = [
+                sp.FLAME,
+                shifted_flame([0, 1, 1, 1, 1, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0]),
+                shifted_flame([0, -1, -1, -1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]),
+            ]
+            for frame_class, frame in zip("abc", frames):
+                b.append(f'<g class="flame-{frame_class}">{pk.grid(frame, pal, cx - 32, 118, 4)}</g>')
+        else:
+            b.append(pk.grid(icon, pal, cx - 32, 118, 4))
         s = 4 if len(fmt(value)) * 32 <= 240 else 3
         b.append(pk.text(fmt(value), cx, 194, s, pk.CREAM, "middle"))
         b.append(pk.text(label[0], cx, 238, 2, pk.TAN, "middle"))

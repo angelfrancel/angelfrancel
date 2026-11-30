@@ -58,7 +58,6 @@ def render(days, today, created):
 
     month_days = {d: n for d, n in days.items() if d.year == today.year and d.month == today.month and d <= today}
     total = sum(month_days.values())
-    active = sum(1 for n in month_days.values() if n > 0)
     best_day, best = (max(month_days.items(), key=lambda kv: kv[1]) if month_days else (None, 0))
 
     b = [pk.frame(W, H)]
@@ -89,23 +88,21 @@ def render(days, today, created):
     b.append(pk.text("THIS MONTH", px, 106, 2, pk.GOLD))
     b.append(pk.text(f"{total:,}", px, 130, 4, pk.CREAM))
     b.append(pk.text("CONTRIBUTIONS", px, 168, 2, pk.TAN))
-    for y in (192, 262, 352):
+    for y in (192, 292):
         b.append(f'<rect x="{px}" y="{y}" width="{PANEL_W - 24}" height="2" fill="{pk.EDGE2}"/>')
-    b.append(pk.text("ACTIVE DAYS", px, 204, 2, pk.GOLD))
-    b.append(pk.text(f"{active}/{today.day}", px, 226, 3, pk.CREAM))
-    b.append(pk.text("BEST DAY", px, 274, 2, pk.GOLD))
+    b.append(pk.text("BEST DAY", px, 208, 2, pk.GOLD))
     if best > 0:
-        b.append(pk.text(f"{ABBR[best_day.month - 1]} {best_day.day}", px, 296, 3, pk.CREAM))
-        b.append(pk.text(f"{best} IN A DAY", px, 326, 2, pk.TAN))
+        b.append(pk.text(f"{ABBR[best_day.month - 1]} {best_day.day}", px, 232, 3, pk.CREAM))
+        b.append(pk.text(f"{best} IN A DAY", px, 262, 2, pk.TAN))
     else:
-        b.append(pk.text("NONE YET", px, 296, 3, pk.CREAM))
-    b.append(pk.text("CROP GROWTH", px, 362, 2, pk.GOLD))
+        b.append(pk.text("NONE YET", px, 232, 3, pk.CREAM))
+    b.append(pk.text("CROP GROWTH", px, 310, 2, pk.GOLD))
     for i, label in enumerate(["1", "2+", "4+", "7+"]):
         cx = px + i * 52
-        b.append(pk.grid(sp.CROPS[i], sp.CROP_PAL, cx + 5, 382, 3))
-        b.append(pk.text(label, cx + 20, 416, 2, pk.TAN, "middle"))
-    alt = (f"Stardew style calendar for {MONTHS[today.month - 1].title()}: {total} contributions on "
-           f"{active} active days, where each day's crop grows with its contributions.")
+        b.append(pk.grid(sp.CROPS[i], sp.CROP_PAL, cx + 5, 345, 3))
+        b.append(pk.text(label, cx + 20, 395, 2, pk.TAN, "middle"))
+    alt = (f"Stardew style calendar for {MONTHS[today.month - 1].title()}: {total} contributions; "
+           "each day's crop grows with its contributions.")
     return pk.svg(W, H, alt, "".join(b))
 
 

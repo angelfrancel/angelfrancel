@@ -330,11 +330,51 @@ def vscode():
     return rows_of(c)
 
 
+def flyway():
+    c = blank()
+    put(c, [
+        "...rrrr.......",
+        "..rOOOrr......",
+        ".rOOOOOrr.....",
+        "rOOOOOOOrr....",
+        "RRRRRRRRRR....",
+        "...wwww.......",
+        "..wwwwww......",
+        ".wwwwwwww.....",
+    ], 0, 2)
+    return rows_of(c)
+
+
+def docker():
+    c = blank()
+    put(c, ["bbb.bbb.bbb", "bBb.bBb.bBb", "bbb.bbb.bbb"], 1, 2)
+    put(c, ["bbb.bbb.bbb", "bBb.bBb.bBb", "bbb.bbb.bbb"], 1, 5)
+    put(c, ["..bbbbbbbbbb", ".bbbbbbbbbbb", "bbbbbbbbbbbb", ".bbbbbbbbbb.", "..bbbbbbbb.."], 1, 8)
+    put(c, ["bb", "bb"], 11, 0)
+    return rows_of(c)
+
+
+def github_actions():
+    c = blank()
+    line(c, "b", 3, 3, 3, 10, 2)
+    line(c, "b", 3, 7, 10, 7, 2)
+    put(c, ["bbb", "bWb", "bbb"], 1, 1)
+    put(c, ["bbb", "bWb", "bbb"], 1, 10)
+    put(c, ["bbb", "bWb", "bbb"], 10, 5)
+    return rows_of(c)
+
+
+def spring_mockmvc():
+    return spring_badge(["#...#", "##.##", "#.#.#", "#...#", "#...#"], 4, 4)
+
+
 ICONS = {
     "Java": java, "SQL": sql, "PostgreSQL": postgres, "Spring Boot": spring_boot, "Spring MVC": spring_mvc,
     "Spring Data JPA": spring_jpa, "Hibernate": hibernate, "Spring AI": spring_ai, "REST APIs": rest,
     "Swagger UI": swagger, "Postman": postman, "JUnit 5": junit, "Mockito": mockito, "Git": git,
     "Maven": maven, "IntelliJ IDEA": intellij, "VS Code": vscode,
+    "Flyway": flyway, "Docker": docker, "GitHub Actions": github_actions,
+    "Spring MockMvc": spring_mockmvc,
 }
 
 
