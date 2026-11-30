@@ -2,17 +2,9 @@
   <a href="https://raw.githubusercontent.com/angelfrancel/angelfrancel/main/assets/welcome-hover.svg" title="Open the header, then hover over the farmer for a heart emote"><img src="assets/welcome.svg" alt="Angel Francel, a computer science student at FEU Tech. Open the pixel portrait to see its heart emote." width="100%" /></a>
 </div>
 
-<table>
-  <tr>
-    <td width="72%" valign="middle">
-      <h2>Hi, I'm Angel</h2>
-      <p>I'm a computer science student at FEU Tech and a President's Scholar. I enjoy building Java backends where reliability matters: keeping livestream orders accurate under pressure, checking AI tool calls before they reach connected services, and testing the tricky paths. I like clear APIs, dependable data, and learning by shipping.</p>
-    </td>
-    <td width="28%" align="center" valign="middle">
-      <img src="assets/angel-pixel.png" alt="Pixel art of Angel coding with an iced coffee" width="190" />
-    </td>
-  </tr>
-</table>
+<div align="center">
+  <img src="assets/intro.svg" alt="Hi, I'm Angel, a computer science student at FEU Tech. I'm drawn to the part of software most people never see: how data, APIs, and backend decisions become an experience that feels simple. My personal projects let me build useful things while exploring new technologies. Java is my favorite so far because its long history still has so much to teach me." width="100%" />
+</div>
 
 <div align="center">
   <img src="profile/analytics.svg" alt="GitHub analytics: total contributions, current streak, and longest streak" width="100%" />
