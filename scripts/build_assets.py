@@ -3,12 +3,14 @@
     python3 scripts/build_assets.py
 
 Writes assets/welcome.svg (header card), assets/welcome-hover.svg (interactive portrait),
-assets/skills.svg, assets/projects-heading.svg,
+assets/intro.svg (about card), assets/skills.svg, assets/projects-heading.svg,
 assets/project-*.svg (one quest card per project) and the sample previews used by PREVIEW.html.
 Edit the constants below to change the header text, skills layout or featured projects.
 """
 import base64
+from html import escape
 from pathlib import Path
+from textwrap import wrap as wrap_lines
 
 import character
 import generate_analytics
@@ -25,6 +27,14 @@ CLASS_TITLE = "CS STUDENT"
 CLASS_SUB = "LEARNING FULL STACK DEVELOPMENT"
 QUEST_TITLE = "BUILDING TAPONSUSI"
 QUEST_SUB = ""
+INTRO_TEXT = (
+    "I'm a computer science student at FEU Tech. I'm drawn to the part of software "
+    "most people never see: how data, APIs, and backend decisions become an experience "
+    "that feels simple. My personal projects let me build useful things while exploring "
+    "new technologies. Java is my favorite so far because its long history still has "
+    "so much to teach me."
+)
+
 
 PORTRAIT_IMAGE = ASSETS / "portrait.png"
 PORTRAIT_KEEP_SCENE = True
@@ -187,6 +197,27 @@ def welcome(use_embedded_portrait=True):
     return pk.svg(W, H, f"{NAME.title()}. Class: {CLASS_TITLE.title()}, {CLASS_SUB.title()}. Current quest: {QUEST_TITLE.title()}.", "".join(b))
 
 
+def intro():
+    W, H = 920, 320
+    b = [pk.frame(W, H)]
+    b.append(pk.grid(sp.STAR, sp.STAR_PAL, 42, 39, 2))
+    b.append(pk.text("HI, I'M ANGEL", 88, 44, 3, pk.CREAM))
+    b.append(f'<rect x="42" y="99" width="590" height="2" fill="{pk.EDGE2}"/>')
+    lines = wrap_lines(INTRO_TEXT, 58)
+    if len(lines) > 7:
+        raise ValueError("Intro is too long for the card; shorten it or increase the card height")
+    for i, line in enumerate(lines):
+        b.append(f'<text x="42" y="{122 + i * 26}" fill="{pk.CREAM}" '
+                 f'font-family="Segoe UI, Arial, sans-serif" font-size="18">{escape(line)}</text>')
+    b.append(f'<rect x="651" y="27" width="2" height="266" fill="{pk.EDGE2}"/>')
+    b.append(f'<rect x="669" y="26" width="216" height="268" fill="#2a1f1c" '
+             f'stroke="{pk.EDGE2}" stroke-width="2"/>')
+    data = base64.b64encode((ASSETS / "angel-pixel.png").read_bytes()).decode()
+    b.append(f'<image x="682" y="34" width="190" height="252" '
+             f'preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{data}"/>')
+    return pk.svg(W, H, f"Hi, I'm Angel. {INTRO_TEXT}", "".join(b))
+
+
 def skills():
     W, H = 920, 540
     b = [pk.frame(W, H)]
@@ -250,6 +281,7 @@ def project_card(i, p):
 
 if __name__ == "__main__":
     out = {"welcome.svg": welcome(), "welcome-hover.svg": welcome(False),
+           "intro.svg": intro(),
            "skills.svg": skills(), "projects-heading.svg": projects_heading()}
     # for i, p in enumerate(PROJECTS, 1):
     #     out[p["file"]] = project_card(i, p)
